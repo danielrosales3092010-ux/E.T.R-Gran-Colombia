@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E.T.R. Gran Colombia — Escuela Técnica Robinsoniana · Caracas</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#0A0A0A',
+            'cream-deep': '#111111',
+            ivory: '#161616',
+            sand: '#1C1C1C',
+            'sand-soft': '#1C1C1C',
+            borderline: '#2A2A2A',
+            gold: '#C9A96E',
+            'gold-light': '#D4AF37',
+            'gold-pale': 'rgba(201, 169, 110, 0.2)',
+            graphite: '#F5F2EB',
+            taupe: '#B8B2A6',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Configuración base en paleta oscura de lujo (luxury dark mode) */
+    body {
+      background-color: #0A0A0A;
+      color: #F5F2EB;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Marco editorial fino con línea dorada translúcida */
+    .editorial-border {
+      border: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    /* Sombra profunda y sutil */
+    .soft-shadow {
+      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Animaciones suaves de aparición al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Campos de formulario estilizados en ónix */
+    .luxe-input {
+      background-color: #111111;
+      border: 1px solid #2A2A2A;
+      color: #F5F2EB;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .luxe-input::placeholder {
+      color: #6E6A63;
+    }
+    .luxe-input:focus {
+      outline: none;
+      border-color: #C9A96E;
+      box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.16);
+    }
+
+    /* Modal de Vitrina Digital */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Menú móvil */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .mobile-menu.open {
+      max-height: 460px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-pale selection:text-graphite">
+
+  <!-- =========================================================
+       BARRA DE NAVEGACIÓN FIJA (CREMA TRANSLÚCIDO)
+       ========================================================= -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-cream/90 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Emblema Institucional -->
+      <a href="#inicio" class="flex items-center gap-3.5 group">
+        <div class="w-10 h-10 rounded-full border border-gold bg-ivory flex items-center justify-center text-gold shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4-8 4-8-4 8-4z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9.5v5.2c0 1.8 2.7 3.3 6 3.3s6-1.5 6-3.3V9.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7v6" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-[0.06em] text-graphite leading-none">
+            E.T.R. Gran Colombia
+          </span>
+          <span class="text-[9.5px] tracking-[0.22em] uppercase text-gold mt-1">
+            Caracas · Venezuela
+          </span>
+        </div>
+      </a>
+
+      <!-- Enlaces de Navegación (Escritorio) -->
+      <nav class="hidden lg:flex items-center gap-6 text-[11px] font-medium tracking-[0.14em] uppercase text-taupe">
+        <a href="#inicio" class="hover:text-gold transition-colors">Inicio</a>
+        <a href="#mision-vision" class="hover:text-gold transition-colors">Misión</a>
+        <a href="#mision-vision" class="hover:text-gold transition-colors">Visión</a>
+        <a href="#historia" class="hover:text-gold transition-colors">Historia</a>
+        <a href="#oferta" class="hover:text-gold transition-colors">Oferta Académica</a>
+        <a href="#vitrina" class="hover:text-gold transition-colors">Vitrina Digital</a>
+        <a href="#ubicacion" class="hover:text-gold transition-colors">Ubicación</a>
+        <a href="#contacto" class="px-5 py-2.5 rounded-full border border-gold text-graphite hover:bg-gold hover:text-cream transition-all duration-300">
+          Contacto
+        </a>
+      </nav>
+
+      <!-- Botón Menú Móvil -->
+      <button id="mobileMenuBtn" type="button" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-full border border-borderline bg-ivory text-graphite hover:border-gold transition-colors cursor-pointer">
+        <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobileMenu" class="mobile-menu lg:hidden bg-ivory border-b border-borderline">
+      <nav class="px-6 py-4 flex flex-col gap-3 text-xs font-medium tracking-[0.16em] uppercase text-taupe">
+        <a href="#inicio" class="mobile-link py-2 border-b border-borderline/60 hover:text-gold">Inicio</a>
+        <a href="#mision-vision" class="mobile-link py-2 border-b border-borderline/60 hover:text-gold">Misión &amp; Visión</a>
+        <a href="#historia" class="mobile-link py-2 border-b border-borderline/60 hover:text-gold">Historia</a>
+        <a href="#oferta" class="mobile-link py-2 border-b border-borderline/60 hover:text-gold">Oferta Académica</a>
+        <a href="#vitrina" class="mobile-link py-2 border-b border-borderline/60 hover:text-gold">Vitrina Digital</a>
+        <a href="#ubicacion" class="mobile-link py-2 border-b border-borderline/60 hover:text-gold">Ubicación</a>
+        <a href="#contacto" class="mobile-link py-2 text-gold font-semibold">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast de notificaciones sutiles -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-ivory border border-gold shadow-lg text-[11px] font-medium tracking-[0.14em] uppercase text-graphite opacity-0 pointer-events-none transition-all duration-300">
+    Mensaje enviado correctamente
+  </div>
+
+  <!-- =========================================================
+       1. INICIO (HERO INSTITUCIONAL)
+       ========================================================= -->
+  <section id="inicio" class="relative pt-32 pb-16 sm:pt-40 sm:pb-24 px-5 sm:px-8 overflow-hidden">
+    <!-- Trama geométrica SVG decorativa en dorado muy sutil -->
+    <svg class="pointer-events-none absolute -top-16 -right-16 w-80 h-80 sm:w-[440px] sm:h-[440px] text-gold/10" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.7">
+      <circle cx="100" cy="100" r="85" />
+      <circle cx="100" cy="100" r="64" />
+      <circle cx="100" cy="100" r="42" />
+      <path d="M100 10 L100 190 M10 100 L190 100 M36 36 L164 164 M164 36 L36 164" />
+    </svg>
+
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-ivory editorial-border rounded-3xl p-8 sm:p-14 md:p-20 text-center soft-shadow reveal">
+        <p class="text-[11px] sm:text-xs font-medium tracking-[0.3em] uppercase text-gold mb-5">
+          Escuela Técnica Robinsoniana · Caracas, Venezuela
+        </p>
+
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold tracking-[0.04em] text-graphite leading-[1.08]">
+          E.T.R. Gran Colombia
+        </h1>
+
+        <p class="font-serif italic text-xl sm:text-2xl text-taupe mt-4">
+          Tradición, excelencia técnica e innovación al servicio de Venezuela
+        </p>
+
+        <!-- Ornamento divisor -->
+        <div class="flex items-center justify-center gap-4 my-7">
+          <span class="h-px w-12 sm:w-16 bg-gold/50"></span>
+          <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+          </svg>
+          <span class="h-px w-12 sm:w-16 bg-gold/50"></span>
+        </div>
+
+        <p class="text-sm sm:text-base font-light leading-relaxed text-taupe max-w-2xl mx-auto">
+          Formamos técnicos medios íntegros desde <strong class="font-medium text-graphite">1.º hasta 6.º año</strong>,
+          combinando rigor académico, dominio práctico en talleres y valores ciudadanos para impulsar
+          el desarrollo productivo y tecnológico de Caracas y de todo el país.
+        </p>
+
+        <!-- Botones de Acción -->
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#oferta" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gold text-cream text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-gold-light transition-colors duration-300">
+            Explorar Oferta Académica
+          </a>
+          <a href="#vitrina" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-gold text-graphite text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-sand-soft transition-colors duration-300">
+            Ver Vitrina Digital
+          </a>
+        </div>
+      </div>
+
+      <!-- Franja de Indicadores Clave -->
+      <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 reveal">
+        <div class="bg-ivory editorial-border rounded-2xl p-6 text-center">
+          <p class="font-serif text-3xl sm:text-4xl font-semibold text-gold">1.º – 6.º</p>
+          <p class="text-[11px] tracking-[0.16em] uppercase text-taupe mt-1">Año de Formación</p>
+        </div>
+        <div class="bg-ivory editorial-border rounded-2xl p-6 text-center">
+          <p class="font-serif text-3xl sm:text-4xl font-semibold text-gold">3</p>
+          <p class="text-[11px] tracking-[0.16em] uppercase text-taupe mt-1">Especialidades Técnicas</p>
+        </div>
+        <div class="bg-ivory editorial-border rounded-2xl p-6 text-center">
+          <p class="font-serif text-3xl sm:text-4xl font-semibold text-gold">A, B y C</p>
+          <p class="text-[11px] tracking-[0.16em] uppercase text-taupe mt-1">3 Secciones por Año</p>
+        </div>
+        <div class="bg-ivory editorial-border rounded-2xl p-6 text-center">
+          <p class="font-serif text-2xl sm:text-3xl font-semibold text-gold leading-tight">Caracas</p>
+          <p class="text-[11px] tracking-[0.16em] uppercase text-taupe mt-1.5">Venezuela</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2 y 3. MISIÓN & VISIÓN (DISEÑO EDITORIAL DOBLE)
+       ========================================================= -->
+  <section id="mision-vision" class="py-16 sm:py-24 px-5 sm:px-8 bg-cream-deep border-y border-borderline">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12 sm:mb-16 reveal">
+        <p class="text-[10.5px] font-medium tracking-[0.28em] uppercase text-gold mb-2">Identidad Institucional</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-graphite">Misión &amp; Visión</h2>
+        <div class="w-16 h-px bg-gold/60 mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <!-- Tarjeta Misión -->
+        <article class="bg-ivory editorial-border rounded-3xl p-8 sm:p-11 soft-shadow reveal">
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-borderline">
+            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-gold">01 · Propósito</span>
+            <div class="w-10 h-10 rounded-full bg-sand-soft flex items-center justify-center text-gold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+          </div>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-graphite mb-4">Misión</h3>
+          <p class="text-sm sm:text-base font-light leading-relaxed text-taupe">
+            Formar técnicos medios integrales con sólidas bases éticas, científicas, humanísticas y tecnológicas,
+            a través de una educación práctica y humanista en Administración, Telemática y Construcción Civil,
+            comprometidos con el desarrollo productivo, social y sostenible de nuestra comunidad y de Venezuela.
+          </p>
+        </article>
+
+        <!-- Tarjeta Visión -->
+        <article class="bg-ivory editorial-border rounded-3xl p-8 sm:p-11 soft-shadow reveal">
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-borderline">
+            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-gold">02 · Proyección</span>
+            <div class="w-10 h-10 rounded-full bg-sand-soft flex items-center justify-center text-gold">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z" />
+              </svg>
+            </div>
+          </div>
+          <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-graphite mb-4">Visión</h3>
+          <p class="text-sm sm:text-base font-light leading-relaxed text-taupe">
+            Consolidarnos como un referente nacional de excelencia en educación técnica media, innovación digital
+            y formación ciudadana en Caracas y en toda Venezuela, egresando profesionales capaces de liderar
+            con criterio, creatividad y responsabilidad los desafíos del mundo contemporáneo.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. HISTORIA (LÍNEA DE TIEMPO CRONOLÓGICA)
+       ========================================================= -->
+  <section id="historia" class="py-16 sm:py-24 px-5 sm:px-8">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14 reveal">
+        <p class="text-[10.5px] font-medium tracking-[0.28em] uppercase text-gold mb-2">Trayectoria Educativa</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-graphite">Nuestra Historia</h2>
+        <p class="text-sm sm:text-base font-light text-taupe mt-3 max-w-2xl mx-auto">
+          Décadas formando generaciones de jóvenes caraqueños bajo el legado de la educación técnica y el pensamiento robinsoniano.
+        </p>
+      </div>
+
+      <!-- Línea de tiempo vertical -->
+      <div class="relative border-l border-gold/40 pl-6 sm:pl-10 space-y-10 ml-2 sm:ml-4">
+        <!-- Hito 1 -->
+        <div class="relative reveal">
+          <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-ivory border-2 border-gold"></span>
+          <div class="bg-ivory editorial-border rounded-2xl p-6 sm:p-8">
+            <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-gold">Fundación &amp; Vocación Técnica</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-graphite mt-1 mb-2">Un pilar académico en Caracas</h3>
+            <p class="text-sm font-light leading-relaxed text-taupe">
+              Nacida con el propósito de brindar oportunidades de formación práctica y profesional a la juventud,
+              la E.T.R. Gran Colombia se consolidó como un espacio de aprendizaje integral donde el aula y el taller
+              convergen para preparar ciudadanos útiles y comprometidos.
+            </p>
+          </div>
+        </div>
+
+        <!-- Hito 2 -->
+        <div class="relative reveal">
+          <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-ivory border-2 border-gold"></span>
+          <div class="bg-ivory editorial-border rounded-2xl p-6 sm:p-8">
+            <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-gold">Transformación Robinsoniana</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-graphite mt-1 mb-2">Educación para la producción y el bien común</h3>
+            <p class="text-sm font-light leading-relaxed text-taupe">
+              Al adoptar el modelo de Escuela Técnica Robinsoniana, la institución fortaleció sus especialidades
+              técnicas, actualizó sus planes de estudio de 1.º a 6.º año y promovió el aprender haciendo como eje
+              central de la formación.
+            </p>
+          </div>
+        </div>
+
+        <!-- Hito 3 -->
+        <div class="relative reveal">
+          <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-ivory border-2 border-gold"></span>
+          <div class="bg-ivory editorial-border rounded-2xl p-6 sm:p-8">
+            <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-gold">Actualidad &amp; Proyección Digital</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-graphite mt-1 mb-2">Innovación en nuestras tres menciones</h3>
+            <p class="text-sm font-light leading-relaxed text-taupe">
+              Hoy contamos con tres secciones por cada año (A, B y C) y tres especialidades de alta demanda:
+              Administración, Telemática y Construcción Civil, proyectando el talento de nuestros estudiantes
+              hacia el entorno universitario, empresarial y tecnológico del país.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. OFERTA ACADÉMICA (1.º a 6.º AÑO · SECCIONES A, B y C)
+       ========================================================= -->
+  <section id="oferta" class="py-16 sm:py-24 px-5 sm:px-8 bg-cream-deep border-y border-borderline">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="text-[10.5px] font-medium tracking-[0.28em] uppercase text-gold mb-2">Estructura Escolar</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-graphite">Oferta Académica</h2>
+        <p class="text-sm sm:text-base font-light text-taupe mt-3 max-w-2xl mx-auto">
+          Formación continua desde <strong class="font-medium text-graphite">1.º hasta 6.º año</strong>,
+          organizada en <strong class="font-medium text-graphite">3 secciones por año (A, B y C)</strong>
+          para garantizar una atención académica cercana y de calidad.
+        </p>
+      </div>
+
+      <!-- Indicador visual de años y secciones -->
+      <div class="bg-ivory editorial-border rounded-2xl p-6 sm:p-8 mb-12 reveal">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <p class="text-[11px] font-medium tracking-[0.22em] uppercase text-gold">Organización de la Matrícula</p>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-graphite mt-1">
+              6 Años · 3 Secciones (A, B y C)
+            </h3>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2">
+            <span class="px-4 py-2 rounded-full bg-cream border border-borderline text-xs font-medium text-graphite">1.º Año · A, B, C</span>
+            <span class="px-4 py-2 rounded-full bg-cream border border-borderline text-xs font-medium text-graphite">2.º Año · A, B, C</span>
+            <span class="px-4 py-2 rounded-full bg-cream border border-borderline text-xs font-medium text-graphite">3.º Año · A, B, C</span>
+            <span class="px-4 py-2 rounded-full bg-sand-soft border border-gold/40 text-xs font-medium text-graphite">4.º Año · A, B, C</span>
+            <span class="px-4 py-2 rounded-full bg-sand-soft border border-gold/40 text-xs font-medium text-graphite">5.º Año · A, B, C</span>
+            <span class="px-4 py-2 rounded-full bg-sand-soft border border-gold/40 text-xs font-medium text-graphite">6.º Año · A, B, C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pestañas de Especialidades Técnicas -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-10 reveal" role="tablist" aria-label="Especialidades Técnicas">
+        <button type="button" data-tab="administracion" class="tab-btn active px-6 py-2.5 rounded-full text-[11px] font-medium tracking-[0.18em] uppercase border border-gold bg-gold text-cream transition-all cursor-pointer">
+          Administración
+        </button>
+        <button type="button" data-tab="telematica" class="tab-btn px-6 py-2.5 rounded-full text-[11px] font-medium tracking-[0.18em] uppercase border border-borderline bg-ivory text-taupe hover:border-gold transition-all cursor-pointer">
+          Telemática
+        </button>
+        <button type="button" data-tab="construccion" class="tab-btn px-6 py-2.5 rounded-full text-[11px] font-medium tracking-[0.18em] uppercase border border-borderline bg-ivory text-taupe hover:border-gold transition-all cursor-pointer">
+          Construcción Civil
+        </button>
+      </div>
+
+      <!-- Paneles de las 3 Especialidades -->
+      <div class="bg-ivory editorial-border rounded-3xl p-8 sm:p-12 soft-shadow reveal">
+        <!-- Especialidad 1: Administración -->
+        <div id="tab-administracion" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-gold">Mención Técnica 01</span>
+            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-graphite mt-2 mb-4">Administración</h3>
+            <p class="text-sm sm:text-base font-light leading-relaxed text-taupe mb-6">
+              Prepara técnicos medios capacitados en gestión contable, financiera, planificación y procesos
+              administrativos, con visión organizacional y dominio de herramientas modernas para el sector
+              público y privado.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-graphite">
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Contabilidad y finanzas</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Planificación y control</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Procesos administrativos</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Gestión documental y ética</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-5 bg-sand-soft/70 border border-borderline rounded-2xl p-8 flex flex-col items-center justify-center text-center">
+            <div class="w-16 h-16 rounded-full bg-ivory border border-gold/50 flex items-center justify-center text-gold mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <p class="font-serif text-xl font-semibold text-graphite">Título de Técnico Medio</p>
+            <p class="text-xs text-taupe mt-1">Disponible de 1.º a 6.º año · Secciones A, B y C</p>
+          </div>
+        </div>
+
+        <!-- Especialidad 2: Telemática -->
+        <div id="tab-telematica" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-gold">Mención Técnica 02</span>
+            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-graphite mt-2 mb-4">Telemática</h3>
+            <p class="text-sm sm:text-base font-light leading-relaxed text-taupe mb-6">
+              Forma especialistas en redes, telecomunicaciones, soporte técnico, programación e infraestructura
+              digital, listos para diseñar, mantener y optimizar sistemas de información y conectividad.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-graphite">
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Redes y telecomunicaciones</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Soporte técnico e infraestructura</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Fundamentos de programación</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Conectividad y sistemas digitales</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-5 bg-sand-soft/70 border border-borderline rounded-2xl p-8 flex flex-col items-center justify-center text-center">
+            <div class="w-16 h-16 rounded-full bg-ivory border border-gold/50 flex items-center justify-center text-gold mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+              </svg>
+            </div>
+            <p class="font-serif text-xl font-semibold text-graphite">Título de Técnico Medio</p>
+            <p class="text-xs text-taupe mt-1">Disponible de 1.º a 6.º año · Secciones A, B y C</p>
+          </div>
+        </div>
+
+        <!-- Especialidad 3: Construcción Civil -->
+        <div id="tab-construccion" class="tab-panel hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <span class="text-[11px] font-medium tracking-[0.24em] uppercase text-gold">Mención Técnica 03</span>
+            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-graphite mt-2 mb-4">Construcción Civil</h3>
+            <p class="text-sm sm:text-base font-light leading-relaxed text-taupe mb-6">
+              Desarrolla competencias sólidas en dibujo técnico, topografía, diseño de planos, obras y estructuras,
+              preparando a los estudiantes para participar con precisión en proyectos de edificación e infraestructura.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-graphite">
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Dibujo técnico y planos</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Topografía y mediciones</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Cálculo y ejecución de obras</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span>Materiales y estructuras</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-5 bg-sand-soft/70 border border-borderline rounded-2xl p-8 flex flex-col items-center justify-center text-center">
+            <div class="w-16 h-16 rounded-full bg-ivory border border-gold/50 flex items-center justify-center text-gold mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 11h.01M15 11h.01" />
+              </svg>
+            </div>
+            <p class="font-serif text-xl font-semibold text-graphite">Título de Técnico Medio</p>
+            <p class="text-xs text-taupe mt-1">Disponible de 1.º a 6.º año · Secciones A, B y C</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. VITRINA DIGITAL (GALERÍA INTERACTIVA CON MODAL)
+       ========================================================= -->
+  <section id="vitrina" class="py-16 sm:py-24 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="text-[10.5px] font-medium tracking-[0.28em] uppercase text-gold mb-2">Talento Estudiantil</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-graphite">Vitrina Digital</h2>
+        <p class="text-sm sm:text-base font-light text-taupe mt-3 max-w-2xl mx-auto">
+          Explora proyectos destacados, prototipos, maquetas y logros académicos realizados por nuestros estudiantes.
+        </p>
+      </div>
+
+      <!-- Filtros de la Vitrina -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12 reveal" id="vitrinaFilters">
+        <button type="button" data-filter="todos" class="v-filter active px-5 py-2 rounded-full text-[11px] font-medium tracking-[0.16em] uppercase border border-gold bg-gold text-cream transition-all cursor-pointer">Todos</button>
+        <button type="button" data-filter="administracion" class="v-filter px-5 py-2 rounded-full text-[11px] font-medium tracking-[0.16em] uppercase border border-borderline bg-ivory text-taupe hover:border-gold transition-all cursor-pointer">Administración</button>
+        <button type="button" data-filter="telematica" class="v-filter px-5 py-2 rounded-full text-[11px] font-medium tracking-[0.16em] uppercase border border-borderline bg-ivory text-taupe hover:border-gold transition-all cursor-pointer">Telemática</button>
+        <button type="button" data-filter="construccion" class="v-filter px-5 py-2 rounded-full text-[11px] font-medium tracking-[0.16em] uppercase border border-borderline bg-ivory text-taupe hover:border-gold transition-all cursor-pointer">Construcción Civil</button>
+        <button type="button" data-filter="vida" class="v-filter px-5 py-2 rounded-full text-[11px] font-medium tracking-[0.16em] uppercase border border-borderline bg-ivory text-taupe hover:border-gold transition-all cursor-pointer">Vida Escolar</button>
+      </div>
+
+      <!-- Cuadrícula de Proyectos -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7" id="vitrinaGrid">
+        <!-- Proyecto 1 -->
+        <article data-category="telematica" onclick="openProjectModal(0)" class="v-card group bg-ivory editorial-border rounded-2xl overflow-hidden cursor-pointer hover:border-gold transition-all duration-300 soft-shadow reveal">
+          <div class="h-44 bg-sand-soft flex items-center justify-center border-b border-borderline relative overflow-hidden">
+            <svg class="w-16 h-16 text-gold/70 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <span class="text-[10px] font-semibold tracking-[0.22em] uppercase text-gold">Telemática · 6.º Año A</span>
+            <h3 class="font-serif text-2xl font-semibold text-graphite mt-1.5 group-hover:text-gold transition-colors">Red LAN de Laboratorio Escolar</h3>
+            <p class="text-xs font-light text-taupe mt-2 line-clamp-2">Diseño, cableado estructurado y configuración de red interna para los equipos del taller de informática.</p>
+          </div>
+        </article>
+
+        <!-- Proyecto 2 -->
+        <article data-category="administracion" onclick="openProjectModal(1)" class="v-card group bg-ivory editorial-border rounded-2xl overflow-hidden cursor-pointer hover:border-gold transition-all duration-300 soft-shadow reveal">
+          <div class="h-44 bg-sand-soft flex items-center justify-center border-b border-borderline relative overflow-hidden">
+            <svg class="w-16 h-16 text-gold/70 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <span class="text-[10px] font-semibold tracking-[0.22em] uppercase text-gold">Administración · 5.º Año B</span>
+            <h3 class="font-serif text-2xl font-semibold text-graphite mt-1.5 group-hover:text-gold transition-colors">Plan Contable para Emprendimientos</h3>
+            <p class="text-xs font-light text-taupe mt-2 line-clamp-2">Modelo de gestión financiera y presupuesto proyectado diseñado para pequeñas empresas locales en Caracas.</p>
+          </div>
+        </article>
+
+        <!-- Proyecto 3 -->
+        <article data-category="construccion" onclick="openProjectModal(2)" class="v-card group bg-ivory editorial-border rounded-2xl overflow-hidden cursor-pointer hover:border-gold transition-all duration-300 soft-shadow reveal">
+          <div class="h-44 bg-sand-soft flex items-center justify-center border-b border-borderline relative overflow-hidden">
+            <svg class="w-16 h-16 text-gold/70 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 18h16M6 18V8l6-4 6 4v10M10 18v-5h4v5" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <span class="text-[10px] font-semibold tracking-[0.22em] uppercase text-gold">Construcción Civil · 6.º Año C</span>
+            <h3 class="font-serif text-2xl font-semibold text-graphite mt-1.5 group-hover:text-gold transition-colors">Maqueta de Módulo Educativo</h3>
+            <p class="text-xs font-light text-taupe mt-2 line-clamp-2">Propuesta arquitectónica a escala con ventilación cruzada, planos estructurales y cómputos métricos.</p>
+          </div>
+        </article>
+
+        <!-- Proyecto 4 -->
+        <article data-category="vida" onclick="openProjectModal(3)" class="v-card group bg-ivory editorial-border rounded-2xl overflow-hidden cursor-pointer hover:border-gold transition-all duration-300 soft-shadow reveal">
+          <div class="h-44 bg-sand-soft flex items-center justify-center border-b border-borderline relative overflow-hidden">
+            <svg class="w-16 h-16 text-gold/70 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6L12 3z" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <span class="text-[10px] font-semibold tracking-[0.22em] uppercase text-gold">Vida Escolar · 1.º a 6.º Año</span>
+            <h3 class="font-serif text-2xl font-semibold text-graphite mt-1.5 group-hover:text-gold transition-colors">Feria Científica &amp; Técnica Anual</h3>
+            <p class="text-xs font-light text-taupe mt-2 line-clamp-2">Muestra institucional donde las secciones A, B y C presentan sus investigaciones y prototipos ante la comunidad.</p>
+          </div>
+        </article>
+
+        <!-- Proyecto 5 -->
+        <article data-category="telematica" onclick="openProjectModal(4)" class="v-card group bg-ivory editorial-border rounded-2xl overflow-hidden cursor-pointer hover:border-gold transition-all duration-300 soft-shadow reveal">
+          <div class="h-44 bg-sand-soft flex items-center justify-center border-b border-borderline relative overflow-hidden">
+            <svg class="w-16 h-16 text-gold/70 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <span class="text-[10px] font-semibold tracking-[0.22em] uppercase text-gold">Telemática · 5.º Año C</span>
+            <h3 class="font-serif text-2xl font-semibold text-graphite mt-1.5 group-hover:text-gold transition-colors">Portal Web de Consulta Académica</h3>
+            <p class="text-xs font-light text-taupe mt-2 line-clamp-2">Prototipo de interfaz digital para organizar horarios, guías de estudio y anuncios institucionales.</p>
+          </div>
+        </article>
+
+        <!-- Proyecto 6 -->
+        <article data-category="construccion" onclick="openProjectModal(5)" class="v-card group bg-ivory editorial-border rounded-2xl overflow-hidden cursor-pointer hover:border-gold transition-all duration-300 soft-shadow reveal">
+          <div class="h-44 bg-sand-soft flex items-center justify-center border-b border-borderline relative overflow-hidden">
+            <svg class="w-16 h-16 text-gold/70 group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+            </svg>
+          </div>
+          <div class="p-6">
+            <span class="text-[10px] font-semibold tracking-[0.22em] uppercase text-gold">Construcción Civil · 4.º Año A</span>
+            <h3 class="font-serif text-2xl font-semibold text-graphite mt-1.5 group-hover:text-gold transition-colors">Levantamiento Topográfico Escolar</h3>
+            <p class="text-xs font-light text-taupe mt-2 line-clamp-2">Medición y representación gráfica de las áreas deportivas y patios de nuestra sede en Caracas.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Elegante de Detalle de Proyecto -->
+  <div id="projectModal" class="modal-backdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-[4px] flex items-center justify-center p-5">
+    <div class="modal-card bg-ivory editorial-border rounded-3xl max-w-lg w-full p-8 sm:p-10 shadow-2xl relative">
+      <button type="button" id="closeModalBtn" aria-label="Cerrar ventana" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-borderline bg-cream flex items-center justify-center text-taupe hover:text-graphite hover:border-gold transition-colors cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <span id="modalMeta" class="text-[10.5px] font-semibold tracking-[0.24em] uppercase text-gold"></span>
+      <h3 id="modalTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-graphite mt-2 mb-4 pr-6"></h3>
+      <div class="w-12 h-px bg-gold/60 mb-5"></div>
+      <p id="modalDesc" class="text-sm sm:text-base font-light leading-relaxed text-taupe"></p>
+      <div class="mt-8 flex justify-end">
+        <button type="button" onclick="closeProjectModal()" class="px-6 py-2.5 rounded-full bg-gold text-cream text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-gold-light transition-colors cursor-pointer">
+          Cerrar Detalle
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       7. UBICACIÓN (CARACAS, VENEZUELA)
+       ========================================================= -->
+  <section id="ubicacion" class="py-16 sm:py-24 px-5 sm:px-8 bg-cream-deep border-y border-borderline">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="text-[10.5px] font-medium tracking-[0.28em] uppercase text-gold mb-2">Nuestra Sede</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-graphite">Ubicación en Caracas</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal">
+        <!-- Tarjeta de Información -->
+        <div class="lg:col-span-5 bg-ivory editorial-border rounded-3xl p-8 sm:p-10 flex flex-col justify-between soft-shadow">
+          <div class="space-y-6">
+            <div>
+              <p class="text-[10px] font-semibold tracking-[0.24em] uppercase text-gold mb-1">Dirección Institucional</p>
+              <h3 class="font-serif text-2xl font-semibold text-graphite">E.T.R. Gran Colombia</h3>
+              <p class="text-sm font-light text-taupe mt-1">
+                Distrito Capital, Caracas, Venezuela.
+              </p>
+            </div>
+
+            <div class="pt-5 border-t border-borderline">
+              <p class="text-[10px] font-semibold tracking-[0.24em] uppercase text-gold mb-2">Horarios de Atención</p>
+              <ul class="text-sm font-light text-taupe space-y-1.5">
+                <li><strong class="font-medium text-graphite">Académico:</strong> Lunes a Viernes · 7:00 a.m. – 5:00 p.m.</li>
+                <li><strong class="font-medium text-graphite">Administrativo:</strong> Lunes a Viernes · 8:00 a.m. – 3:00 p.m.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-borderline">
+            <a href="#contacto" class="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.2em] uppercase text-gold hover:text-graphite transition-colors">
+              Coordinar visita institucional
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mapa SVG estilizado en paleta oscura editorial -->
+        <div class="lg:col-span-7 bg-ivory editorial-border rounded-3xl p-6 sm:p-8 flex items-center justify-center relative overflow-hidden soft-shadow min-h-[300px]">
+          <svg class="w-full h-full max-h-[320px]" viewBox="0 0 600 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="600" height="320" rx="20" fill="#111111" />
+            <!-- Cuadrícula urbana estilizada -->
+            <path d="M0 70 H600 M0 150 H600 M0 230 H600" stroke="#222222" stroke-width="2" />
+            <path d="M110 0 V320 M240 0 V320 M380 0 V320 M500 0 V320" stroke="#222222" stroke-width="2" />
+            <!-- Avenidas principales -->
+            <path d="M0 190 Q200 160 320 140 T600 90" stroke="#2A2A2A" stroke-width="10" stroke-linecap="round" />
+            <path d="M170 0 Q260 150 310 320" stroke="#2A2A2A" stroke-width="8" stroke-linecap="round" />
+            <!-- Marcador central dorado -->
+            <circle cx="300" cy="145" r="34" fill="#C9A96E" fill-opacity="0.14" />
+            <circle cx="300" cy="145" r="20" fill="#C9A96E" fill-opacity="0.24" />
+            <circle cx="300" cy="145" r="8" fill="#D4AF37" />
+            <!-- Etiqueta -->
+            <rect x="210" y="182" width="180" height="44" rx="22" fill="#161616" stroke="#C9A96E" stroke-opacity="0.45" />
+            <text x="300" y="202" text-anchor="middle" fill="#F5F2EB" font-family="Cormorant Garamond, Georgia, serif" font-size="16" font-weight="600">E.T.R. Gran Colombia</text>
+            <text x="300" y="218" text-anchor="middle" fill="#C9A96E" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="2">CARACAS, VENEZUELA</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. CONTACTO (FORMULARIO INTERACTIVO)
+       ========================================================= -->
+  <section id="contacto" class="py-16 sm:py-24 px-5 sm:px-8">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="text-[10.5px] font-medium tracking-[0.28em] uppercase text-gold mb-2">Comunicación Directa</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-graphite">Contacto</h2>
+        <p class="text-sm sm:text-base font-light text-taupe mt-3 max-w-xl mx-auto">
+          Envíanos tus consultas sobre inscripciones, especialidades técnicas o actividades institucionales.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+        <!-- Canales Institucionales -->
+        <div class="lg:col-span-4 space-y-5">
+          <div class="bg-ivory editorial-border rounded-2xl p-6">
+            <p class="text-[10px] font-semibold tracking-[0.22em] uppercase text-gold mb-1">Correo Institucional</p>
+            <p class="text-sm text-graphite break-all">contacto@etrgrancolombia.edu.ve</p>
+          </div>
+          <div class="bg-ivory editorial-border rounded-2xl p-6">
+            <p class="text-[10px] font-semibold tracking-[0.22em] uppercase text-gold mb-1">Teléfono</p>
+            <p class="text-sm text-graphite">+58 (212) 000-0000</p>
+          </div>
+          <div class="bg-ivory editorial-border rounded-2xl p-6">
+            <p class="text-[10px] font-semibold tracking-[0.22em] uppercase text-gold mb-1">Redes Oficiales</p>
+            <p class="text-sm text-graphite">@etrgrancolombia</p>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <form id="contactForm" class="lg:col-span-8 bg-ivory editorial-border rounded-3xl p-7 sm:p-10 soft-shadow">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="cName" class="block text-[10px] font-semibold tracking-[0.2em] uppercase text-gold mb-2">Nombre completo</label>
+              <input id="cName" type="text" required placeholder="Tu nombre" class="luxe-input w-full rounded-xl px-4 py-3 text-sm" />
+            </div>
+            <div>
+              <label for="cEmail" class="block text-[10px] font-semibold tracking-[0.2em] uppercase text-gold mb-2">Correo electrónico</label>
+              <input id="cEmail" type="email" required placeholder="tu@correo.com" class="luxe-input w-full rounded-xl px-4 py-3 text-sm" />
+            </div>
+            <div>
+              <label for="cPhone" class="block text-[10px] font-semibold tracking-[0.2em] uppercase text-gold mb-2">Teléfono</label>
+              <input id="cPhone" type="tel" placeholder="+58 412 000 0000" class="luxe-input w-full rounded-xl px-4 py-3 text-sm" />
+            </div>
+            <div>
+              <label for="cSubject" class="block text-[10px] font-semibold tracking-[0.2em] uppercase text-gold mb-2">Asunto</label>
+              <select id="cSubject" class="luxe-input w-full rounded-xl px-4 py-3 text-sm">
+                <option value="Información Académica">Información Académica</option>
+                <option value="Inscripciones">Inscripciones</option>
+                <option value="Vitrina Digital">Vitrina Digital</option>
+                <option value="Consulta General">Consulta General</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-5">
+            <label for="cMessage" class="block text-[10px] font-semibold tracking-[0.2em] uppercase text-gold mb-2">Mensaje</label>
+            <textarea id="cMessage" rows="4" required placeholder="Escribe tu consulta aquí..." class="luxe-input w-full rounded-xl px-4 py-3 text-sm resize-none"></textarea>
+          </div>
+          <div class="mt-7 flex justify-end">
+            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gold text-cream text-[11px] font-medium tracking-[0.22em] uppercase hover:bg-gold-light transition-colors cursor-pointer">
+              Enviar Mensaje
+            </button>
+          </div>
+
+          <!-- Confirmación visual en pantalla -->
+          <div id="contactSuccess" class="hidden mt-6 p-5 rounded-xl bg-sand-soft border border-gold text-center">
+            <p class="font-serif text-2xl font-semibold text-graphite">¡Gracias por escribirnos!</p>
+            <p class="text-xs text-taupe mt-1">Tu consulta ha sido registrada correctamente. Nuestro equipo te responderá a la brevedad.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PIE DE PÁGINA (FOOTER)
+       ========================================================= -->
+  <footer class="bg-sand-soft border-t border-borderline py-14 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col items-center text-center">
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-[0.06em] text-graphite">
+        E.T.R. Gran Colombia
+      </h2>
+      <p class="text-[11px] tracking-[0.24em] uppercase text-gold mt-1.5">
+        Escuela Técnica Robinsoniana · Caracas, Venezuela
+      </p>
+
+      <nav class="mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[11px] font-medium tracking-[0.16em] uppercase text-taupe">
+        <a href="#inicio" class="hover:text-gold transition-colors">Inicio</a>
+        <a href="#mision-vision" class="hover:text-gold transition-colors">Misión &amp; Visión</a>
+        <a href="#historia" class="hover:text-gold transition-colors">Historia</a>
+        <a href="#oferta" class="hover:text-gold transition-colors">Oferta Académica</a>
+        <a href="#vitrina" class="hover:text-gold transition-colors">Vitrina Digital</a>
+        <a href="#ubicacion" class="hover:text-gold transition-colors">Ubicación</a>
+        <a href="#contacto" class="hover:text-gold transition-colors">Contacto</a>
+      </nav>
+
+      <div class="w-16 h-px bg-gold/40 my-7"></div>
+
+      <p class="text-[11px] font-light text-taupe">
+        © 2026 E.T.R. Gran Colombia. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT PURO INTERACTIVO
+       ========================================================= -->
+  <script>
+    // 1. Menú móvil desplegable
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuIconOpen.classList.toggle('hidden', isOpen);
+      menuIconClose.classList.toggle('hidden', !isOpen);
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuIconOpen.classList.remove('hidden');
+        menuIconClose.classList.add('hidden');
+      });
+    });
+
+    // 2. Pestañas de Oferta Académica
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          b.classList.remove('bg-gold', 'text-cream', 'border-gold');
+          b.classList.add('bg-ivory', 'text-taupe', 'border-borderline');
+        });
+        btn.classList.add('bg-gold', 'text-cream', 'border-gold');
+        btn.classList.remove('bg-ivory', 'text-taupe', 'border-borderline');
+
+        tabPanels.forEach(panel => {
+          panel.classList.add('hidden');
+          panel.classList.remove('grid');
+        });
+        const activePanel = document.getElementById(`tab-${target}`);
+        activePanel.classList.remove('hidden');
+        activePanel.classList.add('grid');
+      });
+    });
+
+    // 3. Filtros de la Vitrina Digital
+    const vFilters = document.querySelectorAll('.v-filter');
+    const vCards = document.querySelectorAll('.v-card');
+    vFilters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        vFilters.forEach(b => {
+          b.classList.remove('bg-gold', 'text-cream', 'border-gold');
+          b.classList.add('bg-ivory', 'text-taupe', 'border-borderline');
+        });
+        btn.classList.add('bg-gold', 'text-cream', 'border-gold');
+        btn.classList.remove('bg-ivory', 'text-taupe', 'border-borderline');
+
+        vCards.forEach(card => {
+          if (filter === 'todos' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 4. Datos y Modal de la Vitrina Digital
+    const projectsData = [
+      {
+        meta: 'Telemática · 6.º Año · Sección A',
+        title: 'Red LAN de Laboratorio Escolar',
+        desc: 'Proyecto práctico enfocado en el diseño lógico, cableado estructurado y configuración de una red local estable para los equipos del taller de informática, optimizando el aprendizaje colaborativo.'
+      },
+      {
+        meta: 'Administración · 5.º Año · Sección B',
+        title: 'Plan Contable para Emprendimientos',
+        desc: 'Modelo integral de gestión financiera, libro diario y proyección de presupuestos elaborado para apoyar la organización contable de pequeños emprendimientos en Caracas.'
+      },
+      {
+        meta: 'Construcción Civil · 6.º Año · Sección C',
+        title: 'Maqueta de Módulo Educativo',
+        desc: 'Propuesta arquitectónica a escala con énfasis en ventilación natural cruzada, acompañada de planos estructurales, detalles constructivos y cómputos métricos completos.'
+      },
+      {
+        meta: 'Vida Escolar · 1.º a 6.º Año · Secciones A, B y C',
+        title: 'Feria Científica & Técnica Anual',
+        desc: 'Encuentro institucional donde toda la comunidad educativa comparte proyectos de investigación, demostraciones en vivo y prototipos desarrollados durante el año escolar.'
+      },
+      {
+        meta: 'Telemática · 5.º Año · Sección C',
+        title: 'Portal Web de Consulta Académica',
+        desc: 'Prototipo de interfaz digital ligera y responsiva pensada para facilitar la consulta de horarios, guías pedagógicas y comunicados oficiales desde cualquier dispositivo.'
+      },
+      {
+        meta: 'Construcción Civil · 4.º Año · Sección A',
+        title: 'Levantamiento Topográfico Escolar',
+        desc: 'Trabajo de campo con instrumentos de medición para la representación planimétrica exacta de las áreas deportivas, pasillos y patios de nuestra sede en Caracas.'
+      }
+    ];
+
+    const projectModal = document.getElementById('projectModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function openProjectModal(index) {
+      const p = projectsData[index];
+      document.getElementById('modalMeta').textContent = p.meta;
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalDesc').textContent = p.desc;
+      projectModal.classList.add('open');
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.remove('open');
+    }
+
+    closeModalBtn.addEventListener('click', closeProjectModal);
+    projectModal.addEventListener('click', e => {
+      if (e.target === projectModal) closeProjectModal();
+    });
+
+    // 5. Formulario de Contacto y Toast
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2800);
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('contactSuccess').classList.remove('hidden');
+      e.target.reset();
+      showToast('Mensaje enviado correctamente');
+    });
+
+    // 6. Animaciones suaves al hacer scroll (IntersectionObserver)
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
