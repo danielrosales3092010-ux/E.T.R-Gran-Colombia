@@ -1,2 +1,2 @@
-# E.T.R-Gran-Colombia
+# index.html
 Página web de la institución.
